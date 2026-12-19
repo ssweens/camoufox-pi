@@ -1,5 +1,3 @@
-import "./formats.js";
-
 import type { CamoufoxService } from "../services/camoufox-service.js";
 import { createFetchSourcesTool } from "./fetch-sources.js";
 import { createFetchUrlTool } from "./fetch-url.js";

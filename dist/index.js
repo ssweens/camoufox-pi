@@ -100,7 +100,7 @@ export default function camoufoxExtension(pi) {
     queueMicrotask(() => {
         void checkForUpdates(pi).then((info) => {
             if (info?.updateAvailable) {
-                pi.ui?.notify?.(`📦 Update available: ${info.latestVersion} (you have ${info.currentVersion}). Run: pi install npm:@the-forge-flow/camoufox-pi`, "info");
+                pi.ui?.notify?.(`📦 Update available: ${info.latestVersion} (you have ${info.currentVersion}). Run: pi install git:github.com/ssweens/camoufox-pi`, "info");
             }
         });
     });

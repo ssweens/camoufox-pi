@@ -219,7 +219,7 @@ export default function camoufoxExtension(pi: PiExtensionApi): void {
 		void checkForUpdates(pi as unknown as Parameters<typeof checkForUpdates>[0]).then((info) => {
 			if (info?.updateAvailable) {
 				pi.ui?.notify?.(
-					`📦 Update available: ${info.latestVersion} (you have ${info.currentVersion}). Run: pi install npm:@the-forge-flow/camoufox-pi`,
+					`📦 Update available: ${info.latestVersion} (you have ${info.currentVersion}). Run: pi install git:github.com/ssweens/camoufox-pi`,
 					"info",
 				);
 			}

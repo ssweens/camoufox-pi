@@ -1,7 +1,8 @@
 import { Type } from "typebox";
 
 import type { CamoufoxClient } from "../client/camoufox-client.js";
-import "./formats.js";
+import { CamoufoxErrorBox } from "../errors.js";
+import { isAllowedHttpUrl } from "./formats.js";
 import type { ToolDefinition } from "./types.js";
 
 export const fetchUrlParams = Type.Object({
@@ -47,6 +48,13 @@ export function createFetchUrlTool(client: CamoufoxClient): ToolDefinition<typeo
 		],
 		parameters: fetchUrlParams,
 		async execute(_toolCallId, input, signal) {
+			if (!isAllowedHttpUrl(input.url)) {
+				throw new CamoufoxErrorBox({
+					type: "config_invalid",
+					field: "/url",
+					reason: "must be a valid http or https URL",
+				});
+			}
 			const effectiveSignal = signal ?? new AbortController().signal;
 			const screenshotOpts = input.screenshot
 				? {

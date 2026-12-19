@@ -1,21 +1,21 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/MonsieurBarti/The-Forge-Flow-CC/refs/heads/main/assets/forge-banner.png" alt="The Forge Flow" width="100%">
 
-  <h1>@the-forge-flow/camoufox-pi</h1>
+  <h1>@ssweens/camoufox-pi</h1>
 
   <p>
     <strong>Stealth web search and URL fetching for the PI coding agent</strong>
   </p>
 
   <p>
-    <a href="https://github.com/MonsieurBarti/camoufox-pi/actions/workflows/ci.yml">
-      <img src="https://img.shields.io/github/actions/workflow/status/MonsieurBarti/camoufox-pi/ci.yml?label=CI&style=flat-square" alt="CI Status">
+    <a href="https://github.com/ssweens/camoufox-pi/actions/workflows/ci.yml">
+      <img src="https://img.shields.io/github/actions/workflow/status/ssweens/camoufox-pi/ci.yml?label=CI&style=flat-square" alt="CI Status">
     </a>
-    <a href="https://www.npmjs.com/package/@the-forge-flow/camoufox-pi">
-      <img src="https://img.shields.io/npm/v/@the-forge-flow/camoufox-pi?style=flat-square" alt="npm version">
+    <a href="https://github.com/ssweens/camoufox-pi">
+      <img src="https://img.shields.io/badge/source-GitHub-181717?style=flat-square&logo=github" alt="GitHub source">
     </a>
     <a href="LICENSE">
-      <img src="https://img.shields.io/github/license/MonsieurBarti/camoufox-pi?style=flat-square" alt="License">
+      <img src="https://img.shields.io/github/license/ssweens/camoufox-pi?style=flat-square" alt="License">
     </a>
   </p>
 </div>
@@ -26,7 +26,7 @@
 
 PI extension that wraps [Camoufox](https://github.com/daijro/camoufox) — a Firefox fork patched at the C++ level for anti-fingerprint resistance — to give the coding agent a stealth-capable web search and URL fetcher. For sites that block conventional headless browsers (Cloudflare, DataDome, PerimeterX, Turnstile, Google's bot wall, LinkedIn, etc.).
 
-Sibling to [`@the-forge-flow/lightpanda-pi`](https://github.com/MonsieurBarti/lightpanda-pi). Where `lightpanda-pi` is the fast/light choice for cooperative targets, `camoufox-pi` is the choice when sites actively block bots. Camoufox patches fingerprint surfaces inside SpiderMonkey / Gecko C++, before JavaScript can observe them — fundamentally more robust than runtime JS-injection approaches like `puppeteer-extra-plugin-stealth`. Independent benchmarks report ~100% bypass rate vs ~33% for Playwright-Chromium.
+Forked from [`@the-forge-flow/camoufox-pi`](https://github.com/MonsieurBarti/camoufox-pi). Sibling to [`@the-forge-flow/lightpanda-pi`](https://github.com/MonsieurBarti/lightpanda-pi). Where `lightpanda-pi` is the fast/light choice for cooperative targets, `camoufox-pi` is the choice when sites actively block bots. Camoufox patches fingerprint surfaces inside SpiderMonkey / Gecko C++, before JavaScript can observe them — fundamentally more robust than runtime JS-injection approaches like `puppeteer-extra-plugin-stealth`. Independent benchmarks report ~100% bypass rate vs ~33% for Playwright-Chromium.
 
 ## Features
 
@@ -63,17 +63,11 @@ Pick one based on target profile. They can coexist but share no runtime.
 ## Installation
 
 ```bash
-# From npm (recommended)
-pi install npm:@the-forge-flow/camoufox-pi
+# From GitHub (tracks main)
+pi install git:github.com/ssweens/camoufox-pi
 
 # Project-local only
-pi install -l npm:@the-forge-flow/camoufox-pi
-
-# From GitHub (tracks main)
-pi install git:github.com/MonsieurBarti/camoufox-pi
-
-# Pin a version
-pi install npm:@the-forge-flow/camoufox-pi@0.1.0
+pi install -l git:github.com/ssweens/camoufox-pi
 ```
 
 Then reload PI with `/reload` (or restart it). First tool call downloads the Camoufox binary (~500 MB, one-time).
@@ -120,10 +114,10 @@ Defaults baked into `DEFAULT_CONFIG`:
 
 ## Programmatic API (library mode)
 
-`@the-forge-flow/camoufox-pi` can be imported directly from non-PI code (TFF daemon, scripts, CI harnesses). This is an off-label integration path — PI itself does not officially document cross-extension imports — but the client is PI-agnostic by design and has no PI runtime dependency.
+`@ssweens/camoufox-pi` can be imported directly from non-PI code (TFF daemon, scripts, CI harnesses). This is an off-label integration path — PI itself does not officially document cross-extension imports — but the client is PI-agnostic by design and has no PI runtime dependency.
 
 ```typescript
-import { createClient } from "@the-forge-flow/camoufox-pi";
+import { createClient } from "@ssweens/camoufox-pi";
 
 const client = createClient();
 // Optional: wait for ready up-front (factory is lazy; first op would block otherwise).
@@ -241,7 +235,7 @@ Key components in `src/`:
 | `src/search/adapters/duckduckgo.ts` | DOM-query SERP parser against `html.duckduckgo.com` |
 | `src/tools/fetch-url.ts` | `tff-fetch_url` tool definition |
 | `src/tools/search-web.ts` | `tff-search_web` tool definition |
-| `src/tools/formats.ts` | TypeBox `format: "uri"` scheme allow-list hook |
+| `src/tools/formats.ts` | Runtime HTTP(S) URL allow-list helper |
 | `src/tools/types.ts` | `ToolDefinition` structural interface |
 | `src/types.ts` | `CamoufoxConfig` + `DEFAULT_CONFIG` |
 

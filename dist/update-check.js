@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const PACKAGE_NAME = "@the-forge-flow/camoufox-pi";
+const PACKAGE_NAME = "@ssweens/camoufox-pi";
 /**
  * Read current version from package.json
  */

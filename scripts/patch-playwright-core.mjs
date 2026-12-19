@@ -36,7 +36,7 @@ function findCoreBundle() {
 	// When installed as a dep, playwright-core lives alongside us in node_modules.
 	// Walk up from __dirname (scripts/) → package root → node_modules → playwright-core.
 	const candidates = [
-		// Installed as npm dep: node_modules/@the-forge-flow/camoufox-pi/scripts/
+		// Installed as npm dep: node_modules/@ssweens/camoufox-pi/scripts/
 		resolve(__dirname, "../../../playwright-core/lib/coreBundle.js"),
 		// Hoisted install (flat node_modules):
 		resolve(__dirname, "../../../../playwright-core/lib/coreBundle.js"),

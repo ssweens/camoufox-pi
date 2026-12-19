@@ -1,9 +1,9 @@
-import "../../src/tools/formats.js";
-import { Format } from "typebox/format";
 import { describe, expect, it } from "vitest";
 
-describe("uri format", () => {
-	const check = (v: unknown): boolean => Format.Get("uri")?.(v as string) ?? false;
+import { isAllowedHttpUrl } from "../../src/tools/formats.js";
+
+describe("http URL allow-list", () => {
+	const check = (v: unknown): boolean => isAllowedHttpUrl(v);
 
 	it("accepts http and https URLs", () => {
 		expect(check("https://example.com")).toBe(true);

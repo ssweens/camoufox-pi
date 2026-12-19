@@ -1,4 +1,3 @@
-import "./formats.js";
 import { Type } from "typebox";
 import type { CamoufoxClient } from "../client/camoufox-client.js";
 import type { ToolDefinition } from "./types.js";

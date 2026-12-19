@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { CamoufoxClient } from "../../src/client/camoufox-client.js";
 import { CamoufoxErrorBox } from "../../src/errors.js";
@@ -29,6 +29,18 @@ describe("tff-fetch_url tool", () => {
 		expect(typeof res.details.html).toBe("string");
 		expect(typeof res.details.bytes).toBe("number");
 		await client.close();
+	});
+
+	it("rejects non-http(s) URLs before calling the client", async () => {
+		const fetchUrl = vi.fn();
+		const tool = createFetchUrlTool({ fetchUrl } as unknown as CamoufoxClient);
+
+		await expect(
+			tool.execute("id", { url: "file:///etc/passwd" }, new AbortController().signal),
+		).rejects.toMatchObject({
+			err: { type: "config_invalid", field: "/url" },
+		});
+		expect(fetchUrl).not.toHaveBeenCalled();
 	});
 
 	it("propagates the external AbortSignal", async () => {

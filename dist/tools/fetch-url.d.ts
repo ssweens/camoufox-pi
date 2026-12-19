@@ -1,6 +1,5 @@
 import { Type } from "typebox";
 import type { CamoufoxClient } from "../client/camoufox-client.js";
-import "./formats.js";
 import type { ToolDefinition } from "./types.js";
 export declare const fetchUrlParams: Type.TObject<{
     url: Type.TString;

@@ -1,4 +1,3 @@
-import "./formats.js";
 import { Type } from "typebox";
 export const searchWebParams = Type.Object({
     query: Type.String({ minLength: 1, maxLength: 2_000 }),

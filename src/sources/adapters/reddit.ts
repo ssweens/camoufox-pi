@@ -31,7 +31,7 @@ export function redditAdapter(): SourceAdapter {
 			const url = buildUrl(query, opts);
 			const res = await ctx.httpFetch(url, {
 				headers: {
-					"user-agent": `${USER_AGENT_PREFIX} (+https://github.com/MonsieurBarti/camoufox-pi)`,
+					"user-agent": `${USER_AGENT_PREFIX} (+https://github.com/ssweens/camoufox-pi)`,
 					accept: "application/json",
 				},
 				...(opts.signal !== undefined ? { signal: opts.signal } : {}),

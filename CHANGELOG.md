@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.3]
+
+### Bug Fixes
+
+* **pi:** remove the unsupported `typebox/format` import and enforce the HTTP(S) URL allow-list at tool execution time, so the extension loads under Pi 1.10.
+
 ## [0.2.2] (2026-06-02)
 
 ### Bug Fixes
